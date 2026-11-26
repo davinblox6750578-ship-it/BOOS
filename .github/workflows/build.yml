@@ -7,7 +7,19 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - run: unzip Boots-FPS-plus.zip
+      - name: Extrair e corrigir settings
+        run: |
+          unzip Boots-FPS-plus.zip
+          cat > Boots-FPS-plus/settings.gradle << 'EOF'
+          pluginManagement {
+              repositories {
+                  maven { url = 'https://maven.fabricmc.net/' }
+                  gradlePluginPortal()
+                  mavenCentral()
+              }
+          }
+          rootProject.name = 'Boots-FPS-plus'
+          EOF
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
