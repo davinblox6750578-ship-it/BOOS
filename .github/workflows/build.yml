@@ -7,7 +7,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Extrair e corrigir settings
+      - name: Extrair e corrigir
         run: |
           unzip Boots-FPS-plus.zip
           cat > Boots-FPS-plus/settings.gradle << 'EOF'
@@ -20,6 +20,19 @@ jobs:
           }
           rootProject.name = 'Boots-FPS-plus'
           EOF
+          cd Boots-FPS-plus/src/main/java/com/meuclient
+          sed -i '42s/\.getPos()/.getEntityPos()/' PlayerTracker.java
+          sed -i '148s/cam\.getPos()/cam.getCameraPos()/' modules/XRay.java
+          sed -i '38s/isFallFlying()/isGliding()/' modules/NoFall.java
+          sed -i '44s/cam\.getPos()/cam.getCameraPos()/' modules/ESPLine.java
+          sed -i '157s/\.getPos()/.getEntityPos()/;314s/\.getPos()/.getEntityPos()/' modules/AutoAnchor.java
+          sed -i '60s/cam\.getPos()/cam.getCameraPos()/' modules/ESPVida.java
+          sed -i '82s/\.getPos()/.getEntityPos()/' modules/KillMob.java
+          sed -i '191s/\.getPos()/.getEntityPos()/' modules/CrystalLegit.java
+          sed -i '116s/\.getPos()/.getEntityPos()/;147s/cam\.getPos()/cam.getCameraPos()/' modules/ESPChest.java
+          sed -i '151s/\.getPos()/.getEntityPos()/' modules/AutoCrystal.java
+          sed -i '41s/cam\.getPos()/cam.getCameraPos()/' modules/ESPMob.java
+          sed -i '43s/cam\.getPos()/cam.getCameraPos()/' modules/BoxESP.java
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
